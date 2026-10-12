@@ -1,0 +1,59 @@
+.body {
+    background-color: blue;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+.container{
+    padding-left: 24px;
+    padding-right: 24px;
+    height: 60vh;
+    width: 40vw;
+    background-color: white;
+    color: black;
+    border-radius: 8px;
+}
+
+.body .container .random-word {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.body .container input {
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 90%;
+}
+
+.body .container input:focus {
+    outline: none;
+    border-color: blue;
+}
+
+.body .container .buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.body .container .buttons button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 4px;
+    background-color: blue;
+    color: white;
+}
+
+.body .container .buttons button:hover {
+    background-color: darkblue;
+    cursor: pointer;
+}
