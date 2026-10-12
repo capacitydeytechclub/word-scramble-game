@@ -9,13 +9,16 @@
     <body class="body">
         <div class="container">
             <h1 class="title">Word Scramble</h1>
+            <hr />
             <h1 class="random-word"> {random word}</h1>
-            <p>Hint: {hint sentence}</p>
-            <p>Time left: <span id="timer">{time}</span>s</p>
-            <input type="text" id="user-input" placeholder="Enter a valid word" autofocus>
-            <div class="buttons">
-                <button id="refresh-btn">Refresh Word</button>
-                <button id="check-btn">Check Word</button>
+            <div class="game-info">
+                <p>Hint: {hint sentence}</p>
+                <p>Time left: <span id="timer">{time}</span>s</p>
+                <input type="text" id="user-input" placeholder="Enter a valid word" autofocus>
+                <div class="buttons">
+                    <button id="refresh-btn">Refresh Word</button>
+                    <button id="check-btn">Check Word</button>
+                </div>
             </div>
         </div>
         <script src="script.js"></script>

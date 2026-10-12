@@ -154,6 +154,78 @@ Open `index.html` with **Live Server** in VS Code, then check each box:
 - [ ] The clock never goes down two numbers at a time
 - [ ] ⭐ Bonus: a word I got right does not come back again
 
+## How to hand in your work 📬
+
+Think of it like this:
+
+- The class project is the **teacher's notebook**. You cannot write in it.
+- A **fork** is your **own copy** of the notebook. You can write anything in it.
+- A **branch** is a **new page** in your copy, just for this homework.
+- A **Pull Request** (we call it a **PR**) is you **raising your hand** and saying: "Teacher, please look at my work!"
+
+### Step 1: Make your own copy (fork)
+
+1. Go to <https://github.com/capacitydeytechclub/word-scramble-game>
+2. Click the **Fork** button at the top right.
+3. Click **Create fork**. Now you have your own copy on your GitHub account.
+
+### Step 2: Bring your copy to your computer (clone)
+
+1. On **your** fork, click the green **Code** button and copy the link.
+2. Open the **Terminal** in VS Code and type (put your own link in):
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/word-scramble-game.git
+   cd word-scramble-game
+   ```
+
+### Step 3: Make a new page with your name (branch)
+
+Use your first name and last name, in small letters, with a `-` between them:
+
+```bash
+git checkout -b firstname-lastname
+```
+
+Example: `git checkout -b ada-obi`
+
+### Step 4: Do your homework
+
+Write your code. Test it with the checklist above.
+
+### Step 5: Save your work and send it to GitHub (commit and push)
+
+Do this every time you finish a piece of work. Small saves are good!
+
+```bash
+git add .
+git commit -m "Add the countdown timer"
+git push origin firstname-lastname
+```
+
+> The words inside `" "` are a short note about what you did. Change them each time.
+
+### Step 6: Raise your hand (open a Pull Request)
+
+1. Go to **your** fork on GitHub. You will see a yellow box with a **Compare & pull request** button. Click it.
+2. Check the top of the page says:
+   **base repository:** `capacitydeytechclub/word-scramble-game`, **base:** `main`
+   ← **head repository:** your fork, **compare:** your `firstname-lastname` branch
+3. For the **title**, write: `Your Full Name - Word Scramble`
+4. In the box below, tell the teacher:
+   - Which tasks you finished
+   - Did you do the bonus? ⭐
+   - Anything you got stuck on
+5. Click **Create pull request**. 🎉
+
+### Want to fix something after you sent it?
+
+Easy! Just do **Step 5** again on the same branch.
+Your Pull Request will update **by itself**. Do **not** make a new one.
+
+> 🙋 Your Pull Request will **not** be merged into the class project. That is normal!
+> The teacher will read your code, leave comments, and then close it when it is marked.
+
 ## Helpful tips
 
 - **Small steps win.** Make one task work before you start the next one.
