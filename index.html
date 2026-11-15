@@ -10,10 +10,10 @@
         <div class="container">
             <h1 class="title">Word Scramble</h1>
             <hr />
-            <h1 class="random-word"> {random word}</h1>
+            <h1 class="random-word"></h1>
             <div class="game-info">
-                <p>Hint: {hint sentence}</p>
-                <p>Time left: <span id="timer">{time}</span>s</p>
+                <p>Hint: <span id="hint"></span></p>
+                <p>Time left: <span id="timer">30</span>s</p>
                 <input type="text" id="user-input" placeholder="Enter a valid word" autofocus>
                 <div class="buttons">
                     <button id="refresh-btn">Refresh Word</button>
@@ -21,6 +21,7 @@
                 </div>
             </div>
         </div>
+        <script src="api.js"></script>
         <script src="script.js"></script>
     </body>
 </html>

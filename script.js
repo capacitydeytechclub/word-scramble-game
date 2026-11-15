@@ -56,4 +56,59 @@ function getRandomWord() {
   return words[randomIndex];
 }
 
-export { getRandomWord };
+const wordElement = document.querySelector('.random-word');
+const hintElement = document.querySelector('#hint');
+const timerElement = document.querySelector('#timer');
+const inputElement = document.querySelector('#user-input');
+const checkButton = document.querySelector('#check-btn');
+let currentWord;
+let countdown;
+let roundRequest = 0;
+
+async function startRound() {
+  const request = ++roundRequest;
+  clearInterval(countdown);
+  inputElement.disabled = true;
+  checkButton.disabled = true;
+  wordElement.textContent = 'Loading…';
+  hintElement.textContent = '';
+  timerElement.textContent = '30';
+  const apiWord = await fetchWord(2);
+  if (request !== roundRequest) return;
+  const matchingWord = apiWord && words.find(entry => entry.word === apiWord.word);
+  currentWord = matchingWord || getRandomWord();
+  const letters = [...currentWord.word];
+  for (let i = letters.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [letters[i], letters[j]] = [letters[j], letters[i]];
+  }
+  if (letters.join('') === currentWord.word) letters.push(letters.shift());
+  wordElement.textContent = letters.join(' ').toUpperCase();
+  hintElement.textContent = currentWord.hint;
+  inputElement.value = '';
+  inputElement.disabled = false;
+  checkButton.disabled = false;
+  let timeLeft = 30;
+  timerElement.textContent = timeLeft;
+  countdown = setInterval(() => {
+    timerElement.textContent = --timeLeft;
+    if (timeLeft === 0) {
+      clearInterval(countdown);
+      inputElement.disabled = true;
+      checkButton.disabled = true;
+      wordElement.textContent = currentWord.word.toUpperCase();
+    }
+  }, 1000);
+}
+
+checkButton.addEventListener('click', () => {
+  if (inputElement.value.trim().toLowerCase() === currentWord.word) {
+    clearInterval(countdown);
+    alert('Correct!');
+    startRound();
+  } else {
+    alert('Try again!');
+  }
+});
+document.querySelector('#refresh-btn').addEventListener('click', startRound);
+startRound();
