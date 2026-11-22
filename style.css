@@ -8,7 +8,7 @@
     width: 100vw;
 }
 
-.container{
+.body .container{
     height: 60vh;
     width: 30vw;
     background-color: white;

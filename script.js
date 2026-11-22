@@ -72,8 +72,8 @@ async function startRound() {
   checkButton.disabled = true;
   wordElement.textContent = 'Loading…';
   hintElement.textContent = '';
-  timerElement.textContent = '30';
-  const apiWord = await fetchWord(2);
+  timerElement.textContent = '60';
+  const apiWord = await fetchWord(5);
   if (request !== roundRequest) return;
   const matchingWord = apiWord && words.find(entry => entry.word === apiWord.word);
   currentWord = matchingWord || getRandomWord();
@@ -88,7 +88,7 @@ async function startRound() {
   inputElement.value = '';
   inputElement.disabled = false;
   checkButton.disabled = false;
-  let timeLeft = 30;
+  let timeLeft = 60;
   timerElement.textContent = timeLeft;
   countdown = setInterval(() => {
     timerElement.textContent = --timeLeft;
